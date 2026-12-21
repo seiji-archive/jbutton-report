@@ -26,16 +26,20 @@
       var dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 40) { go(k + (dx < 0 ? 1 : -1)); restart(); }
     });
-    go(0); restart();
+    go(+(car.dataset.start || 0)); restart();
   });
+
+  /* 홈: ?banner=a · b 로 챌린지 배너 다른 시안 보기 (기본 c, 2026-12-21 채택) */
+  var ch = document.getElementById('challenge'), bv = new URLSearchParams(location.search).get('banner');
+  if (ch && /^[abc]$/.test(bv || '')) ch.src = 'img/challenge_' + bv + '.jpg';
 
   /* 상세: ?g=men 이면 남자 반지 */
   var P = document.getElementById('product');
   if (!P) return;
   var G = {
-    women: { label: 'For women', en: 'FOR WOMEN', size: '신부님 반지 사이즈', thumb: 'img/thumb_windbell_women.jpg',
+    women: { label: 'For women', en: 'FOR WOMEN', size: '신부님 반지 사이즈', thumb: 'img/thumb_windbell_women.jpg?v=2',
       stone: '천연 0.10ct Round Diamond', mat: '14K Natural Gold , Diamond' },
-    men: { label: 'For men', en: 'FOR MEN', size: '신랑님 반지 사이즈', thumb: 'img/thumb_windbell_men.jpg',
+    men: { label: 'For men', en: 'FOR MEN', size: '신랑님 반지 사이즈', thumb: 'img/thumb_windbell_men.jpg?v=2',
       stone: '천연 Baguette Diamond', mat: '14K Natural Gold , Diamond' }
   };
   var g = new URLSearchParams(location.search).get('g') === 'men' ? 'men' : 'women', d = G[g];

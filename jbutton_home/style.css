@@ -93,7 +93,7 @@ a.prd .nm::after { content: ' NEW'; font-size: 10px; font-weight: 700; color: #b
 /* 상세 본문: PC 에서도 720px 로 좁혀 가운데, 모바일은 꽉 차게 */
 .dt { max-width: 720px; margin: 70px auto 100px; color: #2A2A28; }
 .dt .c { text-align: center; }
-.dt .hero { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; object-position: 50% 45%; }
+.dt .hero { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; object-position: 50% 50%; }  /* 업체 원본 전체 폭, 위아래만 조금 잘라 정사각 */
 .dt .full { width: 100%; }
 .dt .crop { aspect-ratio: 1; object-fit: cover; width: 100%; }
 .dt .title { padding: 72px 24px 0; }
@@ -188,3 +188,26 @@ a.prd .nm::after { content: ' NEW'; font-size: 10px; font-weight: 700; color: #b
 /* 탭(#detail · #info)으로 이동할 때 고정 헤더에 가리지 않게 */
 .dt, #info, #best, #review { scroll-margin-top: 100px; }
 @media (max-width: 767px) { .dt, #info, #best, #review { scroll-margin-top: 96px; } }
+
+/* 리뷰 배너: 막대·점을 배너 아래로 빼서 배너 글자를 가리지 않게 */
+.rv .car .bars { position: static; transform: none; justify-content: center; margin-top: 8px; }
+.rv .car .bars button::after { background: rgba(0,0,0,.15); }
+.rv .car .bars button.on::after { background: #222; }
+@media (max-width: 767px) { .rv .dots { position: static; margin-top: 10px; } }
+
+/* 모서리 둥글게 (2026-12-21): 목록 썸네일 · 리뷰 배너 */
+.prd .im, .rv .car .track img, .rv .side img { border-radius: 10px; }
+.prd .im { overflow: hidden; }
+@media (max-width: 767px) { .prd .im, .rv .car .track img, .rv .side img { border-radius: 8px; } }
+
+/* 챌린지 배너와 오른쪽(모바일: 아래) 배너 묶음 사이 간격 */
+.rv { column-gap: 32px; }
+@media (max-width: 767px) { .rv .side { margin-top: 36px; } }
+
+/* 목록 썸네일과 REVIEW 사이 간격 */
+#review { padding-top: 150px; }
+@media (max-width: 767px) { #review { padding-top: 64px; } }
+
+/* 히어로 배너와 BEST COLLECTION 사이 간격 */
+#best { padding-top: 130px; }
+@media (max-width: 767px) { #best { padding-top: 56px; } }
